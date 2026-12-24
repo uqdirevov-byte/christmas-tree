@@ -19,8 +19,6 @@ const duration = Number(query.get('duration')) || VIDEO.duration;
 const smooth = (a, b, x) => THREE.MathUtils.smoothstep(x, a, b);
 const source = document.getElementById('source');
 const film = document.getElementById('film');
-source.style.width = width + 'px';
-source.style.height = height + 'px';
 film.width = width;
 film.height = height;
 const ctx = film.getContext('2d', { alpha: false });
@@ -50,8 +48,6 @@ experience.photoWall.shouldRender = () => true;
 function resizePlayer() {
   width = Math.max(320, Math.round(Math.min(compact ? 1280 : 1600, stage.clientWidth * Math.min(devicePixelRatio || 1, 1.5)) / 2) * 2);
   height = Math.round(width * 9 / 16);
-  source.style.width = width + 'px';
-  source.style.height = height + 'px';
   film.width = width;
   film.height = height;
   experience.renderer.setSize(width, height, false);
