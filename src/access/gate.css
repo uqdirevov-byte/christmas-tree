@@ -1,0 +1,38 @@
+:root { color-scheme: dark; }
+#gate { width: 100%; min-height: 100svh; display: grid; place-items: center; padding: 28px 18px; position: relative; overflow: hidden; background:
+  radial-gradient(ellipse at 50% 42%, #6a42aa24 0%, transparent 49%),
+  radial-gradient(ellipse at 17% 88%, #b49cff10 0%, transparent 37%),
+  #05060d; }
+#gate::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .68; background-image:
+  radial-gradient(1.4px 1.4px at 11% 25%, #fff 50%, transparent 52%),
+  radial-gradient(1px 1px at 26% 72%, #d7c4ff 50%, transparent 52%),
+  radial-gradient(1.8px 1.8px at 76% 18%, #eeddb5 50%, transparent 52%),
+  radial-gradient(1px 1px at 87% 69%, #fff 50%, transparent 52%),
+  radial-gradient(1px 1px at 64% 87%, #d9c8ff 50%, transparent 52%),
+  radial-gradient(1.2px 1.2px at 42% 9%, #dbc6fa 50%, transparent 52%); }
+.gate-card { position: relative; z-index: 1; width: min(100%, 440px); padding: 44px 42px 34px; border: 1px solid #d8c5fb33; border-radius: 24px; background: linear-gradient(145deg, #171327ed, #0c0e1ded); box-shadow: 0 28px 80px #0009, inset 0 1px 0 #ffffff0e; text-align: center; backdrop-filter: blur(18px); }
+.gate-emblem { width: 70px; height: 70px; margin: 0 auto 22px; display: grid; place-items: center; border: 1px solid #e9d6ae65; border-radius: 50%; background: radial-gradient(circle, #e9d6ae25, transparent 72%); box-shadow: 0 0 36px #ceb3ff20; }
+.gate-emblem svg { width: 41px; height: 41px; filter: drop-shadow(0 0 9px #e3c8ff80); }
+.gate-eyebrow { margin: 0 0 9px; color: #cdb8ee; font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
+.gate-card h1 { margin: 0; color: #f5efff; font: 500 35px/1.3 Georgia, 'Times New Roman', 'Songti SC', serif; letter-spacing: .045em; text-shadow: 0 0 25px #c7a5ff3d; }
+.gate-copy { margin: 13px 0 26px; color: #bdb4d0; font-size: 14px; line-height: 1.8; }
+.gate-label { display: block; text-align: left; margin-bottom: 8px; font-size: 12px; color: #d3c5e5; letter-spacing: .07em; }
+.gate-input { display: block; width: 100%; height: 49px; padding: 0 15px; border: 1px solid #a28abb47; border-radius: 11px; outline: none; background: #080b1599; color: #fbf6ff; font: 600 16px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; transition: border-color .2s, box-shadow .2s; }
+.gate-input::placeholder { color: #766f8c; font: 13px system-ui, 'Microsoft YaHei', sans-serif; letter-spacing: .04em; text-transform: none; }
+.gate-input:focus { border-color: #caa7f5; box-shadow: 0 0 0 3px #b58df326; }
+.gate-input[aria-invalid="true"] { border-color: #dc91a2; }
+.gate-error { min-height: 22px; margin: 8px 0 4px; color: #f2b5c2; font-size: 12px; line-height: 22px; text-align: left; }
+.gate-error.is-success { color: #c8ead9; }
+.gate-submit { width: 100%; height: 48px; border: 0; border-radius: 11px; background: linear-gradient(110deg, #7054ad, #9a79d2); color: white; font: 500 14px/1 system-ui, 'Microsoft YaHei', sans-serif; letter-spacing: .05em; cursor: pointer; box-shadow: 0 8px 24px #6a49ad3b, inset 0 1px #ffffff24; transition: filter .2s, transform .2s; }
+.gate-submit:hover { filter: brightness(1.10); transform: translateY(-1px); }
+.gate-submit:disabled { cursor: wait; opacity: .7; transform: none; }
+.gate-submit:focus-visible { outline: 2px solid #e7d4ff; outline-offset: 4px; }
+.gate-submit span { margin-left: 7px; }
+.gate-remember { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 16px; color: #9d94b4; font-size: 12px; cursor: pointer; user-select: none; }
+.gate-remember input { margin: 0; accent-color: #a786e0; width: 14px; height: 14px; }
+.gate-foot { margin: 24px 0 0; color: #9587af; font: italic 21px Georgia, 'Times New Roman', serif; }
+#gate[hidden] { display: none; }
+@media (max-width: 480px) { .gate-card { padding: 35px 25px 28px; border-radius: 21px; } .gate-card h1 { font-size: 31px; } }
+@media (prefers-reduced-motion: no-preference) { .gate-card { animation: gate-in .7s cubic-bezier(.22,1,.36,1); } @keyframes gate-in { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } } }
+
+body:has(#gate:not([hidden])) { overflow-y: auto; }

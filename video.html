@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#03060c" />
+    <title>紫色星河圣诞树</title>
+    <link rel="stylesheet" href="./src/video/player.css" />
+  </head>
+  <body>
+    <main id="stage" class="stage" aria-label="紫色星河圣诞树">
+      <canvas id="source" aria-hidden="true"></canvas>
+      <canvas id="film" aria-label="可拖动旋转的紫色圣诞树动画"></canvas>
+      <p id="player-message" class="player-message" role="status">正在点亮星河…</p>
+      <div class="player-tools" role="toolbar" aria-label="播放控制">
+        <button id="player-replay" type="button">重播倒计时</button>
+        <button id="player-sound" type="button" aria-pressed="false">开启音乐</button>
+      </div>
+    </main>
+    <script type="module" src="./src/video/main.js"></script>
+  </body>
+</html>

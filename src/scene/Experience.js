@@ -99,7 +99,7 @@ export class Experience {
       window.matchMedia('(pointer: coarse)').matches ||
       Math.min(window.innerWidth, window.innerHeight) < 650;
 
-    this.quality = 'medium';
+    this.quality = options.quality || 'medium';
     this.themeId = 'classicEmerald';
     this.targetTheme = THEMES[this.themeId];
 
@@ -178,7 +178,7 @@ export class Experience {
     this._bindEvents();
     this.setQuality(this.quality);
     this._resize();
-    this._startLoop();
+    if (options.autoStart !== false) this._startLoop();
   }
 
   _isPortraitPhone() {

@@ -1,7 +1,8 @@
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../config/supabase.js';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, TREE_SHARE_ENABLED } from '../config/supabase.js';
 import { normalizeImageFile } from './PhotoStore.js';
 
 export const MAX_SHARE_PHOTOS = 25;
+export const TREE_SHARE_UNAVAILABLE_MESSAGE = '当前版本暂未开启云端分享，照片和祝福仍可在本机使用。';
 const IDENTITY_KEY = 'galaxy_tree_share_identity';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const key = /^[a-f0-9]{64}$/;
@@ -31,6 +32,7 @@ export function treeShareIdentity(storage = localStorage) {
 }
 
 export async function requestTreeShare(input) {
+  if (!TREE_SHARE_ENABLED) throw new Error(TREE_SHARE_UNAVAILABLE_MESSAGE);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45_000);
   try {

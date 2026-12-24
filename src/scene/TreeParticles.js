@@ -122,6 +122,7 @@ uniform float u_scatter;
 uniform float u_scatterTwist;
 uniform float u_countdown;
 uniform float u_countdownRestore;
+uniform bool u_videoCountdown;
 uniform bool u_treeVisible;
 uniform highp sampler2D u_digits;
 uniform float u_intro;
@@ -343,6 +344,9 @@ void main() {
   gl_PointSize = clamp(sz, 1.5, maxSize);
 
   vec3 col = resolveRoleColor(aColorSpec.x, aColorSpec.z, p.y) * aColorSpec.y * introFade;
+  if (u_videoCountdown && digitAmount > 0.0) {
+    col = mix(col, vec3(2.85, 2.24, 1.35) * aColorSpec.y, digitAmount);
+  }
 
   // 利用 modelViewMatrix 第 2 列 + 第 4 列直接求轴心 clip.w，避免额外矩阵乘法
   vec4 axisClip = projectionMatrix * vec4(modelViewMatrix[3].xyz + modelViewMatrix[1].xyz * p.y, 1.0);
@@ -705,6 +709,7 @@ export class TreeParticles {
       u_scatterTwist: { value: 1.35 },
       u_countdown: { value: -1 },
       u_countdownRestore: { value: 0 },
+      u_videoCountdown: { value: false },
       u_treeVisible: { value: true },
       u_digits: { value: null },
       u_intro: { value: 0 },

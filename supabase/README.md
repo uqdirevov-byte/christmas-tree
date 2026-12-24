@@ -1,6 +1,7 @@
 # Galaxy Christmas Tree · Supabase 分享后端部署清单
 
-本目录提供与旅行书架完全隔离的圣诞树分享后端，默认复用 Supabase 项目 `zpqbbawremufcxxszgde`（如需切换独立项目，只需同步更新 `src/config/supabase.js`）。
+本目录提供圣诞树分享后端。动画本身不依赖后端，本地副本默认不启用云分享。
+需要云分享时，请部署自己的 Supabase 项目，并在根目录 `.env.local` 中配置 `VITE_SUPABASE_URL` 与 `VITE_SUPABASE_PUBLISHABLE_KEY`，详见 [本地开发说明](../docs/DEVELOPMENT.md)。
 
 ## 隔离资源清单
 

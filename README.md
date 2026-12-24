@@ -5,6 +5,45 @@
 - **在线体验（GitHub Pages）**：https://zwxll.github.io/galaxy-christmas-tree/
 - **抖音教程与作者主页**：抖音号 **`Vvxxx1223`**（抖音主页有详细使用教程视频）
 
+## 本地启动
+
+**16:9 视频示例**：运行 npm run video:export 可直接导出紫色圣诞树、粒子倒计时与空白相框的 MP4，详见 [视频制作说明](./docs/VIDEO.md)。
+
+使用 **Node.js 22+、npm 10+**。在项目根目录执行：
+
+```bash
+npm ci
+npm run dev
+```
+
+浏览器打开 <http://127.0.0.1:5173/>，先输入首页访问密钥，再自动播放倒计时与动画。点击「开启音乐」播放音乐。也可双击根目录的「打开圣诞树.cmd」启动。
+
+当前首页先显示访问密钥页，验证后直接播放紫色粒子倒计时与悬挂相框，保持 16:9，开场完成后圣诞树持续旋转。支持拖动旋转、滚轮缩放、重播与音乐开关。原项目的完整控制界面仅保留在本地 `studio.html`，不会进入网站部署包。
+
+部署时由 GitHub Actions 读取仓库 Secret `HOME_ACCESS_KEY` 进行构建，只发布带密钥页的静态网站。密钥明文不写入源码或构建产物。设置与部署说明见 [私有使用说明](./docs/PRIVATE_USE.md)。
+
+- 动画、主题、祝福、照片画廊和手势资源可直接在本地运行；字体与音效也随项目提供。
+- 云端二维码分享为可选功能。默认不连接原作者的分享服务，如需使用，按 [本地开发说明](./docs/DEVELOPMENT.md) 配置自己的 Supabase 项目。
+- 原作者署名、版权声明与视觉效果均保留。当前整理基于上游提交 `3f8a6001e174946fe9d2925b9bb9fa228bbdde8f`。
+
+## 目录结构
+
+```text
+src/
+  main.js          # 页面入口：组装场景、声音、控件和手势
+  style.css        # 页面样式与移动端适配
+  scene/           # 圣诞树、粒子、照片墙、烟花、流星与渲染循环
+  interaction/     # 摄像头手势与 MediaPipe 资源加载
+  audio/           # 音乐合成与音效
+  ui/              # 工具栏、祝福、横屏、分享弹窗与海报
+  storage/         # 照片持久化、云分享协议
+  config/          # 主题、曲目、可选分享配置
+public/            # 音效、手势模型与 WASM 静态资源
+tests/             # Node.js 自动化测试
+supabase/          # 可选分享后端、数据库脚本与部署说明
+docs/              # 开发说明与效果图
+```
+
 ## 效果预览
 
 | 星河圣诞树与绚丽烟花 | 定制粒子文字烟花祝福 |
@@ -55,19 +94,16 @@
 
 ## 本地开发
 
-```bash
-npm install
-npm run dev
-```
+| 命令 | 用途 |
+| --- | --- |
+| `npm ci` | 按锁文件安装依赖 |
+| `npm run dev` | 启动开发服务，地址 `http://127.0.0.1:5173/` |
+| `npm test` | 运行现有自动化测试 |
+| `npm run build` | 构建到 `dist/` |
+| `npm run preview` | 预览生产构建，地址 `http://127.0.0.1:4173/` |
+| `npm run check` | 依次运行测试与生产构建 |
 
-测试与生产构建：
-
-```bash
-npm test
-npm run build
-```
-
-分享后端安装与部署见 [Supabase 部署清单](./supabase/README.md)。
+配置、常见问题及维护入口见 [本地开发说明](./docs/DEVELOPMENT.md)，分享后端安装与部署见 [Supabase 部署清单](./supabase/README.md)。
 
 ## 开源说明与版权声明
 

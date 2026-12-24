@@ -1,6 +1,7 @@
 import {
-  MAX_SHARE_PHOTOS, createTreeShare, requestTreeShare, treeShareIdentity, treeShareUrl,
+  MAX_SHARE_PHOTOS, TREE_SHARE_UNAVAILABLE_MESSAGE, createTreeShare, requestTreeShare, treeShareIdentity, treeShareUrl,
 } from '../storage/TreeShare.js';
+import { TREE_SHARE_ENABLED } from '../config/supabase.js';
 import { renderTreeSharePoster } from './TreeSharePoster.js';
 
 const SHARER_NAME_KEY = 'galaxy_tree_sharer_name';
@@ -158,6 +159,10 @@ export class TreeShareDialog {
 
   selectPhotos() {
     this.open('分享圣诞树');
+    if (!TREE_SHARE_ENABLED) {
+      this.status.textContent = TREE_SHARE_UNAVAILABLE_MESSAGE;
+      return;
+    }
     const tree = this.getTree();
     const note = element('p', '当前主题、祝福语和选中的照片（可选）将一起生成分享海报。拿到链接或二维码的人都能查看。', 'photo-modal-tip');
     const sharerField = element('label', '', 'blessing-field');
@@ -326,6 +331,10 @@ export class TreeShareDialog {
   }
 
   async manage() {
+    if (!TREE_SHARE_ENABLED) {
+      this.status.textContent = TREE_SHARE_UNAVAILABLE_MESSAGE;
+      return;
+    }
     const identity = treeShareIdentity();
     if (!identity) {
       this.status.textContent = '此浏览器还没有可管理的分享。';

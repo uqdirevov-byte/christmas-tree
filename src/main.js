@@ -1,3 +1,5 @@
+import '@fontsource/long-cang';
+import '@fontsource/great-vibes';
 import './style.css';
 import { Experience } from './scene/Experience.js';
 import { HandController } from './interaction/HandController.js';

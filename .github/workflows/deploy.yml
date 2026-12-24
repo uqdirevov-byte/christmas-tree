@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy protected site to GitHub Pages
 
 on:
   push:
@@ -20,22 +20,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
-
+          node-version-file: .nvmrc
+          cache: npm
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Build
-        run: npm run build
-
+        run: npm ci --no-audit --no-fund
+      - name: Check
+        run: npm run check
+      - name: Build protected home page
+        env:
+          HOME_ACCESS_KEY: ${{ secrets.HOME_ACCESS_KEY }}
+        run: |
+          if [ -z "$HOME_ACCESS_KEY" ]; then
+            echo "::error::Configure the HOME_ACCESS_KEY Actions secret before deploying."
+            exit 1
+          fi
+          npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload artifact
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -47,6 +52,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

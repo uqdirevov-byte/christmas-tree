@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MAX_SHARE_PHOTOS, createTreeShare, readTreeShare, treeShareUrl } from '../src/storage/TreeShare.js';
+import { MAX_SHARE_PHOTOS, createTreeShare, readTreeShare, requestTreeShare, treeShareUrl } from '../src/storage/TreeShare.js';
 import { MAX_PHOTOS, sanitizeManifest, validateJpeg } from '../supabase/functions/tree-share/validation.mjs';
 import { handleTreeShareAction } from '../supabase/functions/tree-share/handler.mjs';
 
@@ -12,6 +12,14 @@ const photoB = 'data:image/jpeg;base64,ZGVm';
 const greeting = '给朋友的圣诞树';
 const snapshot = { greeting, blessing: { to: '给你', lines: ['圣诞快乐'] }, themeId: 'auroraIce' };
 const settings = { storage: newStorage(), compress: async (url) => url };
+
+test('an unconfigured local copy rejects cloud requests before contacting a server', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
+    assert.fail('an unconfigured copy must not make cloud requests');
+  });
+  await assert.rejects(requestTreeShare({ action: 'list' }), /暂未开启云端分享/);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
 
 function newStorage() {
   const values = new Map();
