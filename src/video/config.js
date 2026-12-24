@@ -1,4 +1,4 @@
-// Video composition settings. Photo entries may be local asset URLs; null keeps a blank frame.
+// Live player and video export settings. Photos are listed in hanging order, top tier to bottom.
 export const VIDEO = {
   width: 1920,
   height: 1080,
@@ -6,9 +6,26 @@ export const VIDEO = {
   duration: 24,
   theme: 'violetNebula',
   greeting: 'Merry Christmas',
-  subtitle: '愿所有美好，都如期而至',
-  frameCount: 24,
-  photos: [],
+  blessing: ['祝我的宝宝', '永远平平安安，永远无难'],
+  frameCount: 15,
+  // Aspect ratios come from the source photos; landscape and portrait frames each keep their shape.
+  photos: [
+    { src: './photos/01.jpg', aspect: 0.750293 },
+    { src: './photos/07.jpg', aspect: 0.751615 },
+    { src: './photos/09.jpg', aspect: 0.751615 },
+    { src: './photos/04.jpg', aspect: 0.750293 },
+    { src: './photos/05.jpg', aspect: 0.750293 },
+    { src: './photos/03.jpg', aspect: 1.332812 },
+    { src: './photos/02.jpg', aspect: 0.750293 },
+    { src: './photos/10.jpg', aspect: 0.750293 },
+    { src: './photos/06.jpg', aspect: 1.332812 },
+    { src: './photos/08.jpg', aspect: 0.751615 },
+    { src: './photos/15.jpg', aspect: 0.749634 },
+    { src: './photos/12.jpg', aspect: 1.330469 },
+    { src: './photos/13.jpg', aspect: 0.666667 },
+    { src: './photos/14.jpg', aspect: 0.664935 },
+    { src: './photos/11.jpg', aspect: 1.330469 },
+  ],
   countdownStart: 0.45,
   countdownEnd: 3.45,
   treeRevealEnd: 5.2,

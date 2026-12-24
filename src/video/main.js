@@ -6,6 +6,7 @@ import { SoundEngine } from '../audio/SoundEngine.js';
 import { CHRISTMAS_TRACKS } from '../config/tracks.js';
 import { HangingFrames } from './HangingFrames.js';
 import { VIDEO } from './config.js';
+import { enterFullscreen, exitFullscreen, getFullscreenElement, isFullscreenSupported } from '../ui/MobileLandscape.js';
 
 const query = new URLSearchParams(location.search);
 const exporting = import.meta.env.DEV && query.has('export');
@@ -64,7 +65,7 @@ if (!exporting) {
 }
 await Promise.all(ornaments.ready);
 await document.fonts.load('400 72px "Great Vibes"');
-await document.fonts.load('400 28px "Long Cang"', VIDEO.subtitle);
+await document.fonts.load('400 48px "Long Cang"', VIDEO.blessing.join(''));
 
 function drawTypography(time) {
   ctx.save();
@@ -72,15 +73,19 @@ function drawTypography(time) {
   ctx.globalAlpha = smooth(0.2, 1.1, time);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.shadowColor = '#b9e1ff';
+  ctx.shadowColor = '#b48be8';
   ctx.shadowBlur = 16;
-  ctx.fillStyle = '#eef6ff';
+  ctx.fillStyle = '#f7f0ff';
   ctx.font = '400 75px "Great Vibes"';
   ctx.fillText(VIDEO.greeting, 145, 171);
-  ctx.globalAlpha = smooth(6.5, 8, time) * 0.85;
-  ctx.shadowBlur = 7;
-  ctx.font = '400 30px "Long Cang"';
-  ctx.fillText(VIDEO.subtitle, 152, 223);
+  ctx.globalAlpha = smooth(4.6, 6.1, time) * 0.96;
+  ctx.shadowColor = '#9a62d4';
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = '#ffe9c4';
+  ctx.font = '400 49px "Long Cang"';
+  ctx.fillText(VIDEO.blessing[0], 152, 235);
+  ctx.font = '400 46px "Long Cang"';
+  ctx.fillText(VIDEO.blessing[1], 152, 294);
   ctx.globalAlpha = 0.44 * smooth(5, 7, time);
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#c8d6e7';
@@ -203,6 +208,34 @@ try {
       soundButton.setAttribute('aria-pressed', String(playing));
     });
     soundButton.addEventListener('click', () => sound.toggle());
+    const fullscreenButton = document.getElementById('player-fullscreen');
+    const syncFullscreenButton = () => {
+      const active = Boolean(getFullscreenElement());
+      fullscreenButton.textContent = active ? '退出全屏' : '全屏播放';
+      fullscreenButton.setAttribute('aria-pressed', String(active));
+    };
+    const toggleFullscreen = async () => {
+      if (!isFullscreenSupported()) return;
+      if (getFullscreenElement()) await exitFullscreen();
+      else await enterFullscreen();
+      syncFullscreenButton();
+    };
+    if (isFullscreenSupported()) {
+      fullscreenButton.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncFullscreenButton);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+      window.addEventListener('keydown', (event) => {
+        if (event.key.toLowerCase() !== 'f' || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+        event.preventDefault();
+        toggleFullscreen();
+      });
+      syncFullscreenButton();
+    } else {
+      fullscreenButton.disabled = true;
+      fullscreenButton.textContent = '全屏不可用';
+      fullscreenButton.title = '当前浏览器不支持网页全屏，可使用浏览器菜单进入全屏';
+    }
     document.addEventListener('visibilitychange', () => {
       if (sound.ctx) sound.setPageHidden(document.hidden);
     });
